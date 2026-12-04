@@ -1,0 +1,45 @@
+[project]
+name = "fitness-exercise-classification"
+version = "0.1.0"
+description = "ResNet18 Scratch vs Transfer Learning: 피트니스 이미지 기반 운동 종류 분류"
+requires-python = ">=3.12,<3.13"
+# 팀 공통 환경: 팀원 requirements.txt 버전에 맞춰 직접 의존성을 고정 (2026-11-27 팀 결정)
+dependencies = [
+    # RTX 50 시리즈(Blackwell, sm_120) → CUDA 13.0 빌드. 드라이버는 CUDA 13.0 이상 지원 필요(580대 이상)
+    "torch==2.14.0",
+    "torchvision==0.29.0",
+    "numpy==2.5.2",
+    "pandas==3.0.5",
+    "matplotlib==3.11.1",
+    "seaborn==0.13.2",
+    "scikit-learn==1.9.0",
+    "pillow==12.3.0",
+    "tqdm==4.70.1",
+    "ipykernel==7.3.0",
+    "pyyaml==6.0.3",
+    # 팀원 목록에는 없지만 노트북 한글 그래프에 필요
+    "koreanize-matplotlib==0.1.1",
+    # STEP 7 VLM 오류 분석 (API 키는 .env에 두고 python-dotenv로 읽음)
+    "openai==3.46.0",
+    "python-dotenv==1.2.4",
+    # 도전 실습 C 결과 대시보드
+    "streamlit==1.64.0",
+    "plotly==7.0.0",
+    # 분석 앱(app.py)에서 새로 올린 사진의 관절 찾기 (YOLO Pose)
+    "ultralytics==8.4.226",
+    # 학습 환경 점검(src/env_check.py)의 RAM 확인
+    "psutil==7.2.2",
+    "timm>=1.0.31",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cu130", marker = "sys_platform == 'win32' or sys_platform == 'linux'" }]
+torchvision = [{ index = "pytorch-cu130", marker = "sys_platform == 'win32' or sys_platform == 'linux'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true

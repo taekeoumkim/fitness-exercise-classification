@@ -1,0 +1,32 @@
+# ── 데이터 (AI Hub 데이터는 재배포할 수 없어 올리지 않음) ──
+fitness_dataset/
+fitness_re_dataset/
+results/person_boxes.csv
+results/runs/*/val_predictions.csv
+results/runs/*/val_img_loss.npy
+
+# ── 비밀 정보 ──
+.env
+
+# ── 모델 가중치 (용량이 커서 제외) ──
+models/
+
+# ── 노트북이 실행 중 자동으로 만드는 Dataset 파일 (코드는 노트북 안에 있음) ──
+notebooks/nb0*_dataset.py
+
+# ── 환경·캐시 ──
+.vscode/
+yolov8n-pose.pt
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+*.pyc
+.DS_Store
+Thumbs.db
+
+# ── Test 예측 (이미지 ID·라벨 포함) ──
+results/*test_predictions.csv
+
+# ── VLM 분석 (08): 이미지 ID와 VLM 답이 들어간 결과, 데이터셋 사진이 들어간 그림 ──
+results/08_vlm_error_analysis/
+figures/08_vlm_error_analysis/
